@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@source "../index.html";
+@source "../*.html";
 @theme {
   --color-forest: #103e32;
   --color-deep: #0c342b;
@@ -23,3 +23,5 @@
   .hero-underline::after { content: ""; position: absolute; bottom: -10px; left: 42%; right: 0; height: 9px; border-top: 5px solid var(--color-sage); border-radius: 50%; transform: rotate(-2deg); }
   .icon { width: 1.5em; height: 1.5em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
