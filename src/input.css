@@ -6,7 +6,8 @@
   --color-cream: #f7f4eb;
   --color-sage: #c9e4b1;
   --color-ink: #132e27;
-  --font-display: Georgia, "Times New Roman", serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 @layer base {
   html { scroll-behavior: smooth; }
@@ -16,8 +17,11 @@
   .hero-shell { position: relative; isolation: isolate; overflow: hidden; background: var(--color-forest); }
   @media (min-width: 1024px) {
     .hero-shell { background: var(--color-cream); }
-    .hero-shell::before { content: ""; position: absolute; z-index: -2; inset: -30% 48% -30% -15%; background: var(--color-forest); border-radius: 0 45% 35% 0; transform: rotate(-9deg); }
-    .hero-shell::after { content: ""; position: absolute; z-index: -1; width: 19%; height: 78%; left: 40%; bottom: -30%; background: #34765e; border-radius: 50%; transform: rotate(-25deg); }
+    .hero-shell::before { content: ""; position: absolute; z-index: -2; inset: 0; background: var(--color-forest); clip-path: shape(from 0 0, line to 50% 0, curve to 46% 43% with 46% 16% / 44% 30%, curve to 54% 100% with 44% 68% / 51% 82%, line to 0 100%, close); }
+    .hero-shell::after { content: ""; position: absolute; z-index: -1; width: 17%; height: 72%; left: 39%; bottom: -30%; background: linear-gradient(145deg, #34765e, #235746); border-radius: 55% 45% 0 0; transform: rotate(-24deg); }
+  }
+  @supports not (clip-path: shape(from 0 0, line to 100% 0, close)) {
+    @media (min-width: 1024px) { .hero-shell::before { inset: -30% 48% -30% -15%; border-radius: 0 45% 35% 0; transform: rotate(-9deg); } }
   }
   .hero-underline { position: relative; display: inline-block; }
   .hero-underline::after { content: ""; position: absolute; bottom: -10px; left: 42%; right: 0; height: 9px; border-top: 5px solid var(--color-sage); border-radius: 50%; transform: rotate(-2deg); }
